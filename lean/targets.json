@@ -24,6 +24,30 @@
           "value": "该分类刻画哪些秩 $k$ 能在某个有限阶数 $n$ 上由实对称符号矩阵达到奇异值上界 $\\sigma_k(A)\\le n/\\sqrt{k}$，等价地，达到 Ky Fan $k$-范数上界 $n\\sqrt{k}$。"
         }
       },
+      "review": {
+        "boundary_cases": "Rank one is included. Rank zero is outside the classification. Positive rank forces n ≥ k. Repeated nonzero singular values and any number of zero singular values are allowed.",
+        "correspondence": {
+          "conclusion": "Classify those positive integers k for which S_k is nonempty. The frozen target specifies an effective Boolean rule with a correctness biconditional.",
+          "correspondence": "The real Gram matrix has the same rank as A. Its eigenvalues are nonnegative and counted with multiplicity. Their square roots give the singular values. The sign entries give squared Frobenius norm n², so k equal nonzero singular values must equal n/√k.",
+          "definitions": "S_k consists of real symmetric sign matrices with σ_k(A) = n/√k at order n. The equivalent definition uses rank k and a common positive value for every nonzero singular value.",
+          "hypotheses": "Positive integer rank and arbitrary finite matrix order. Every entry belongs to {−1, 1} and the matrix is symmetric.",
+          "reviewer": "site-review-UOC1NvKWkv1El1-kwcJFjKmuK_kgzTFsbOVJKwF4ogc",
+          "scope": "This covers the full rank classification. Rank six is Question 2.20, Problems 2.28 and 7.2 concern an asymptotic graph bound and a fixed-order Ky Fan maximum respectively.",
+          "source_statement": "Vladimir Nikiforov, arXiv:1502.00359v1, §2.4, Problem 2.16, p. 8. Definition and Proposition 2.14 are on the same page. The question is restated in arXiv:1510.02850v2, §3.2, Problem 3.8, p. 25."
+        },
+        "dependencies": "Proposition 2.14 and the squared Frobenius norm explain the equivalence with the source equality. The Lean target imports Mathlib's real Gram spectral theory and computability. The pinned rank-six result is evidence for a single rank.",
+        "domains": "Lean naturals for order and positive rank, finite indices Fin n, real matrix entries and real singular values, Boolean values for the classifier.",
+        "evidence": {
+          "audit_sha256": "b687439b2ed0a8bbe6cf858f8d229d74a936742f66861a5bc838e21ac8b3d9b8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9c7c7ce44b49b59cef3b5dd5fc511523b9d417e5839b26fbd1bd21f724dd1163"
+        },
+        "nonvacuity": "The all-ones matrix of any positive order realizes rank one. The paper gives other examples and excludes odd nonsquare ranks.",
+        "preparer": "site-publication-cddf3df3fd0124cc501190fcbe5af368435db794",
+        "reviewer": "site-review-UOC1NvKWkv1El1-kwcJFjKmuK_kgzTFsbOVJKwF4ogc",
+        "source_sha256": "22797c39f5e36d9c0f77753b2dcf52a7a577cf00f3175f3e17dbabfeceb0f26d",
+        "target_digest": "5ace2724e5a45843422b4a5b751a0e1a288895b29dcbb1ac945297bbaeaef8ca"
+      },
       "source": {
         "authors": [
           "Vladimir Nikiforov"
@@ -34,7 +58,7 @@
         "revision": "cddf3df3fd0124cc501190fcbe5af368435db794",
         "sha256": "22797c39f5e36d9c0f77753b2dcf52a7a577cf00f3175f3e17dbabfeceb0f26d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5ace2724e5a45843422b4a5b751a0e1a288895b29dcbb1ac945297bbaeaef8ca"
     }
   }
