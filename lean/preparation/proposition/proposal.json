@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "finite real symmetric matrices",
+      "id": "order-and-symmetry",
+      "lean_fragment": "∃ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ),\n    A.IsSymm",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with entries in $\\{-1,1\\}$",
+      "id": "entry-signs",
+      "lean_fragment": "∀ i j, A i j = 1 ∨ A i j = -1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "exactly $k$ nonzero singular values, all equal.",
+      "id": "flat-spectrum",
+      "lean_fragment": "A.rank = k ∧\n    ∃ s : ℝ, 0 < s ∧ ∀ i : Fin n,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For which positive integers $k$ is $S_k$ nonempty?",
+      "id": "all-positive-ranks",
+      "lean_fragment": "∀ k : ℕ, 0 < k → (classify k = true ↔ nikiforovInSk k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target asks for a computable Boolean rule whose answer is true exactly at the ranks for which such a matrix exists.",
+      "id": "effective-criterion",
+      "lean_fragment": "∃ classify : ℕ → Bool,\n    Computable classify",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cddf3df3fd0124cc501190fcbe5af368435db794",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target asks for an effective rule that classifies every positive rank. The matrix class uses both signs on every entry, including the diagonal, and counts singular values with multiplicity.",
+      "credit": "Vladimir Nikiforov posed Problem 2.16 in Extrema of graph eigenvalues and restated it as Problem 3.8 in Beyond graph energy. Corollary 2.19 and Proposition 2.25 give partial answers. TrureTuring's theorem NikiforovS6.result answers the separate rank-six instance.",
+      "motivation": "For a real symmetric sign matrix of order n, equality in the singular-value bound σ_k(A) ≤ n/√k forces a flat nonzero spectrum. The question asks which positive ranks admit such an equality matrix at some finite order.",
+      "statement": "For which positive integers $k$ is $S_k$ nonempty? Here $S_k$ is the class of finite real symmetric matrices with entries in $\\{-1,1\\}$ and exactly $k$ nonzero singular values, all equal.\n\nGive a criterion that determines membership in the set of admissible ranks for every $k\\ge 1$. The Lean target asks for a computable Boolean rule whose answer is true exactly at the ranks for which such a matrix exists.",
+      "title": "Ranks of symmetric sign matrices with equal nonzero singular values (Nikiforov’s Problem 2.16)"
+    },
+    "zh": {
+      "contribution": "冻结目标要求给出对全部正整数秩成立的可计算判据。矩阵的对角线与其余元素都可取正负一，奇异值按重数计。",
+      "credit": "弗拉基米尔·尼基福罗夫在《Extrema of graph eigenvalues》中提出问题 2.16，并在《Beyond graph energy》中重述为问题 3.8。推论 2.19 和命题 2.25 给出部分答案。TrureTuring 的 NikiforovS6.result 解答了秩六子问。",
+      "motivation": "对有限阶实对称符号矩阵，达到第 k 个奇异值的上界要求非零奇异值全相等。原题询问哪些正整数秩能在某个有限阶数达到这一上界。",
+      "statement": "哪些正整数 $k$ 使得 $S_k$ 非空？$S_k$ 是所有满足以下条件的有限阶实对称矩阵构成的类：每个元素属于 $\\{-1,1\\}$，恰有 $k$ 个非零奇异值，且这些非零奇异值全相等。\n\n给出一个判据，对每个 $k\\ge 1$ 判定它是否属于可实现的秩集合。Lean 目标要求提供一个可计算的布尔规则，该规则恰在存在上述矩阵的秩上返回真。",
+      "title": "非零奇异值全相等的对称符号矩阵的秩（尼基福罗夫问题 2.16）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-232813-6C65-NikiforovProblem216SymmetricSignMatrixRanks",
+  "review_scope": {
+    "boundary_cases": "Rank one is included. Rank zero is outside the classification. Positive rank forces n ≥ k. Repeated nonzero singular values and any number of zero singular values are allowed.",
+    "correspondence": {
+      "conclusion": "Classify those positive integers k for which S_k is nonempty. The frozen target specifies an effective Boolean rule with a correctness biconditional.",
+      "correspondence": "The real Gram matrix has the same rank as A. Its eigenvalues are nonnegative and counted with multiplicity. Their square roots give the singular values. The sign entries give squared Frobenius norm n², so k equal nonzero singular values must equal n/√k.",
+      "definitions": "S_k consists of real symmetric sign matrices with σ_k(A) = n/√k at order n. The equivalent definition uses rank k and a common positive value for every nonzero singular value.",
+      "hypotheses": "Positive integer rank and arbitrary finite matrix order. Every entry belongs to {−1, 1} and the matrix is symmetric.",
+      "reviewer": "site-review-UOC1NvKWkv1El1-kwcJFjKmuK_kgzTFsbOVJKwF4ogc",
+      "scope": "This covers the full rank classification. Rank six is Question 2.20, Problems 2.28 and 7.2 concern an asymptotic graph bound and a fixed-order Ky Fan maximum respectively.",
+      "source_statement": "Vladimir Nikiforov, arXiv:1502.00359v1, §2.4, Problem 2.16, p. 8. Definition and Proposition 2.14 are on the same page. The question is restated in arXiv:1510.02850v2, §3.2, Problem 3.8, p. 25."
+    },
+    "dependencies": "Proposition 2.14 and the squared Frobenius norm explain the equivalence with the source equality. The Lean target imports Mathlib's real Gram spectral theory and computability. The pinned rank-six result is evidence for a single rank.",
+    "domains": "Lean naturals for order and positive rank, finite indices Fin n, real matrix entries and real singular values, Boolean values for the classifier.",
+    "nonvacuity": "The all-ones matrix of any positive order realizes rank one. The paper gives other examples and excludes odd nonsquare ranks.",
+    "preparer": "site-publication-cddf3df3fd0124cc501190fcbe5af368435db794",
+    "reviewer": "site-review-UOC1NvKWkv1El1-kwcJFjKmuK_kgzTFsbOVJKwF4ogc",
+    "source_sha256": "22797c39f5e36d9c0f77753b2dcf52a7a577cf00f3175f3e17dbabfeceb0f26d",
+    "target_digest": "5ace2724e5a45843422b4a5b751a0e1a288895b29dcbb1ac945297bbaeaef8ca"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vladimir Nikiforov"
+    ],
+    "locator": "arXiv:1502.00359v1, §2.4, p. 8, Problem 2.16 and the definition preceding Proposition 2.14. Restated as Problem 3.8 in arXiv:1510.02850v2, §3.2, p. 25.",
+    "path": "README.md",
+    "prior_credit": "Nikiforov posed the classification problem. Corollary 2.19 excludes odd nonsquares. Proposition 2.25 gives examples at every positive square and twice a positive square, and at ranks 2s²(p+1) and 4s²(p+1) for positive integers s and prime powers p ≡ 1 (mod 4). TrureTuring's Lean theorem D5.S3.Quantum.Schatten.NikiforovS6.result excludes rank six at every order and answers Question 2.20.",
+    "revision": "cddf3df3fd0124cc501190fcbe5af368435db794",
+    "sha256": "22797c39f5e36d9c0f77753b2dcf52a7a577cf00f3175f3e17dbabfeceb0f26d"
+  },
+  "source_digest": "22797c39f5e36d9c0f77753b2dcf52a7a577cf00f3175f3e17dbabfeceb0f26d",
+  "sources": {
+    "README.md": {
+      "sha256": "22797c39f5e36d9c0f77753b2dcf52a7a577cf00f3175f3e17dbabfeceb0f26d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.PosDef\nimport Mathlib.Computability.Partrec\nimport Mathlib.Algebra.Order.Star.Real\n\n/-!\nVladimir Nikiforov, *Extrema of graph eigenvalues*, arXiv:1502.00359v1,\n§2.4, Problem 2.16.\n\nThe source asks for a complete classification of the positive ranks `k` for\nwhich the symmetric sign-matrix class `S_k` is nonempty.  The target records\nthat classification as a computable Boolean predicate on positive ranks.\n-/\n\ndef nikiforovIsSignMatrix {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n  ∀ i j, A i j = 1 ∨ A i j = -1\n\ndef nikiforovInSk (k : ℕ) : Prop :=\n  ∃ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ),\n    A.IsSymm ∧\n    nikiforovIsSignMatrix A ∧\n    A.rank = k ∧\n    ∃ s : ℝ, 0 < s ∧ ∀ i : Fin n,\n      let σ := Real.sqrt ((Matrix.posSemidef_conjTranspose_mul_self A).isHermitian.eigenvalues i)\n      σ = 0 ∨ σ = s\n\n/-- A complete effective answer to Problem 2.16. -/\ndef wishpool_target_prop : Prop :=\n  ∃ classify : ℕ → Bool,\n    Computable classify ∧\n      ∀ k : ℕ, 0 < k → (classify k = true ↔ nikiforovInSk k)\n",
+    "state": "preparing",
+    "target_digest": "5ace2724e5a45843422b4a5b751a0e1a288895b29dcbb1ac945297bbaeaef8ca"
+  },
+  "target_id": "proposition"
+}
