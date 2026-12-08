@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-232813-6C65-NikiforovProblem216SymmetricSignMatrixRanks",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For which positive integers $k$ is $S_k$ nonempty? Here $S_k$ is the class of finite real symmetric matrices with entries in $\\{-1,1\\}$ and exactly $k$ nonzero singular values, all equal.\n\nGive a criterion that determines membership in the set of admissible ranks for every $k\\ge 1$. The Lean target asks for a computable Boolean rule whose answer is true exactly at the ranks for which such a matrix exists.",
+          "title": "Ranks of symmetric sign matrices with equal nonzero singular values (Nikiforov’s Problem 2.16)",
+          "value": "The classification determines at which ranks a real symmetric sign matrix can attain the singular-value bound $\\sigma_k(A)\\le n/\\sqrt{k}$, or equivalently the Ky Fan $k$-norm bound $n\\sqrt{k}$, at some finite order $n$."
+        },
+        "zh": {
+          "statement": "哪些正整数 $k$ 使得 $S_k$ 非空？$S_k$ 是所有满足以下条件的有限阶实对称矩阵构成的类：每个元素属于 $\\{-1,1\\}$，恰有 $k$ 个非零奇异值，且这些非零奇异值全相等。\n\n给出一个判据，对每个 $k\\ge 1$ 判定它是否属于可实现的秩集合。Lean 目标要求提供一个可计算的布尔规则，该规则恰在存在上述矩阵的秩上返回真。",
+          "title": "非零奇异值全相等的对称符号矩阵的秩（尼基福罗夫问题 2.16）",
+          "value": "该分类刻画哪些秩 $k$ 能在某个有限阶数 $n$ 上由实对称符号矩阵达到奇异值上界 $\\sigma_k(A)\\le n/\\sqrt{k}$，等价地，达到 Ky Fan $k$-范数上界 $n\\sqrt{k}$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Vladimir Nikiforov"
+        ],
+        "locator": "arXiv:1502.00359v1, §2.4, p. 8, Problem 2.16 and the definition preceding Proposition 2.14. Restated as Problem 3.8 in arXiv:1510.02850v2, §3.2, p. 25.",
+        "path": "README.md",
+        "prior_credit": "Nikiforov posed the classification problem. Corollary 2.19 excludes odd nonsquares. Proposition 2.25 gives examples at every positive square and twice a positive square, and at ranks 2s²(p+1) and 4s²(p+1) for positive integers s and prime powers p ≡ 1 (mod 4). TrureTuring's Lean theorem D5.S3.Quantum.Schatten.NikiforovS6.result excludes rank six at every order and answers Question 2.20.",
+        "revision": "cddf3df3fd0124cc501190fcbe5af368435db794",
+        "sha256": "22797c39f5e36d9c0f77753b2dcf52a7a577cf00f3175f3e17dbabfeceb0f26d"
+      },
+      "state": "preparing",
+      "target_digest": "5ace2724e5a45843422b4a5b751a0e1a288895b29dcbb1ac945297bbaeaef8ca"
+    }
+  }
 }
