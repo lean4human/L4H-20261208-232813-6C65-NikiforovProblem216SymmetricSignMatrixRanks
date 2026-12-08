@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Order zero cannot realize a positive rank. Order one is allowed.",
+      "clause": "order-and-symmetry",
+      "conclusion": "Admissibility is tested over all finite orders.",
+      "definitions": "Fin n indexes both axes over ℝ. IsSymm requires equality to the transpose.",
+      "dependencies": "Mathlib finite square matrices, transpose and matrix rank.",
+      "hypotheses": "The order is existential. Rank k > 0 forces n ≥ k.",
+      "nonvacuity": "The one-by-one all-ones matrix realizes rank one.",
+      "quantifiers": "For each candidate rank there may be a witness at any finite order.",
+      "scope_and_credit": "Nikiforov's §2.4 defines S_k across different orders.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal is unrestricted within the two allowed signs. There is no row-sum condition.",
+      "clause": "entry-signs",
+      "conclusion": "The rule permits both signs and excludes zero.",
+      "definitions": "A sign entry has real value +1 or −1.",
+      "dependencies": "The target uses nikiforovIsSignMatrix for the entry condition.",
+      "hypotheses": "The sign restriction applies uniformly, including on the diagonal.",
+      "nonvacuity": "The one-by-one sign matrices meet the condition.",
+      "quantifiers": "Every pair of indices is tested.",
+      "scope_and_credit": "Nikiforov's §2.4 concerns symmetric (−1, 1)-matrices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero singular values are allowed at the other n − k positions. The eigenvalue order is immaterial.",
+      "clause": "flat-spectrum",
+      "conclusion": "Rank k and the zero-or-s condition give exactly k positive singular values equal to s. The squared Frobenius norm gives ks² = n² and s = n/√k.",
+      "definitions": "Singular values are the nonnegative square roots of eigenvalues of the Gram matrix AᵀA.",
+      "dependencies": "Proposition 2.14, the real spectral theorem for the Gram matrix and Mathlib's rank and eigenvalue-cardinality identities.",
+      "hypotheses": "Matrix rank counts nonzero Gram eigenvalues, which are nonnegative.",
+      "nonvacuity": "The rank-one witness has a strictly positive singular value.",
+      "quantifiers": "One positive common value s serves every nonzero singular value, counted with multiplicity.",
+      "scope_and_credit": "This is the original defining equality σ_k(A) = n/√k in its equivalent form.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank zero places no condition on the rule. Every positive rank is included.",
+      "clause": "all-positive-ranks",
+      "conclusion": "Acceptance implies a witness at some order and rejection implies nonexistence at every order.",
+      "definitions": "nikiforovInSk k is existence of a matrix satisfying the preceding clauses.",
+      "dependencies": "Relies on the preceding matrix and singular-value correspondence.",
+      "hypotheses": "Only positive ranks are in scope.",
+      "nonvacuity": "Rank one is admissible. Corollary 2.19 excludes rank three.",
+      "quantifiers": "The biconditional is required at every positive natural rank.",
+      "scope_and_credit": "Vladimir Nikiforov posed the full question in Problem 2.16 and restated it as Problem 3.8. Question 2.20 concerns the rank-six instance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target leaves the rule and its complexity unspecified, and imposes no correctness requirement at zero.",
+      "clause": "effective-criterion",
+      "conclusion": "A proof certifies the existence of a computable classifier and its correctness on the entire positive domain.",
+      "definitions": "Computable is Mathlib's computability predicate, paired with Boolean output.",
+      "dependencies": "Mathlib.Computability.Partrec and the admissibility definition.",
+      "hypotheses": "The frozen manuscript expressly chooses an effective criterion to represent the source's classification question.",
+      "nonvacuity": "The rule is constrained by both the positive and negative instances of the source question.",
+      "quantifiers": "There is one total computable predicate on the natural ranks.",
+      "scope_and_credit": "The paper asks which ranks occur and leaves the form of the answer open. Computability is the Lean formulation described in the frozen manuscript.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9c7c7ce44b49b59cef3b5dd5fc511523b9d417e5839b26fbd1bd21f724dd1163",
+  "repository": "lean4human/L4H-20261208-232813-6C65-NikiforovProblem216SymmetricSignMatrixRanks",
+  "reviewer_operation": "site-review-UOC1NvKWkv1El1-kwcJFjKmuK_kgzTFsbOVJKwF4ogc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Both language versions preserve Nikiforov's full question, the real symmetric sign-matrix domain, all positive ranks, and existence at arbitrary finite order. Proposition 2.14 and the Frobenius norm identify the specified flat Gram spectrum with the original condition. The computable Boolean rule is the frozen manuscript's stated choice of classification criterion. The paper gives written partial results and TrureTuring certifies the rank-six exclusion. The cited evidence leaves the full classification unresolved.",
+  "source_digest": "22797c39f5e36d9c0f77753b2dcf52a7a577cf00f3175f3e17dbabfeceb0f26d",
+  "target_id": "proposition"
+}
